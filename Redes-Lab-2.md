@@ -241,6 +241,25 @@ R1(config-if)#ipv6 eigrp 12
 R1(config-if)#int lo0
 R1(config-if)#ipv6 eigrp 12
 pero ya teniendo el laboratorio en nuestras manos toco analizar diferentes alternativas y maneras de tener dos protocolos en la misma topologia y aprender a manejarlos y controlarlos con facilidad
+##OSPF
+Para configurar el protocolo de enrutamiento OSPF utilizamos los siguientes comandos
+`Router(config)#router ospf [ID DE PROCESO](1)
+Router(config-router)#network [IP DE RED][WILDCARD DE LA RED] area[ID DE AREA](2)
+Router(config-router)#exit`
+# Access List
+Configuramos un access list para el puerto 80 en unas vlans definidas en el documento guia con los isguientes comandos
+`access-list access-list-number [dynamic dynamic-name [timeout minutes]] 
+{deny | permit} tcp source source-wildcard [operator [port]] destination destination-wildcard [operator [port]]
+ [established] [precedence precedence] [tos tos] [log | log-input]
+ [time-range time-range-name][fragments]`
+## Vericacion
+Verificamos el funcionamiento de este access list con tres imagenes primero la conexion desde un pc a la web_server por puerto 80 http donde no deberia funcionar luego con puerto 443 donde deberia funcionar y con la configuracion hecha en el router
+
+![image](https://user-images.githubusercontent.com/105022511/229900522-7afaea29-69ee-4b4d-96b1-7009f7222d99.png)
+
+![image](https://user-images.githubusercontent.com/105022511/229900634-43e8071a-228d-4bd1-843e-b955ba59f90a.png)
+
+![image](https://user-images.githubusercontent.com/105022511/229900867-f8139564-3785-4fca-a9d1-ba8432de6a66.png)
 
 
 
